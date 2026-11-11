@@ -99,6 +99,7 @@ return {
 		conform.setup({
 			stop_after_first = true,
 			formatters_by_ft = {
+				markdown = { "prettier" },
 				lua = { "stylua" },
 				css = { "prettierd" },
 				typescript = { "prettierd" },
@@ -107,6 +108,16 @@ return {
 				javascriptreact = { "prettierd" },
 				json = { "prettierd" },
 				html = { "prettierd", "prettier", stop_after_first = true },
+			},
+			formatters = {
+				prettier = {
+					prepend_args = function(_, ctx)
+						if vim.bo[ctx.buf].filetype == "markdown" then
+							return { "--prose-wrap", "always", "--print-width", "80", "--config-precedence", "file-override" }
+						end
+						return {}
+					end,
+				},
 			},
 		})
 

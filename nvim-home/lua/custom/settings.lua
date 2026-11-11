@@ -16,6 +16,15 @@ o.hlsearch = false
 o.incsearch = true
 
 o.wrap = false
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "markdown",
+	group = vim.api.nvim_create_augroup("MarkdownReadability", { clear = true }),
+	callback = function()
+		vim.opt_local.wrap = true
+		vim.opt_local.linebreak = true
+		vim.b.undo_ftplugin = (vim.b.undo_ftplugin or "") .. "|setlocal wrap< linebreak<"
+	end,
+})
 o.cursorline = true
 o.termguicolors = true
 o.background = "dark"

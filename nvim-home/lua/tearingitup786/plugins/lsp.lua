@@ -118,6 +118,7 @@ return {
 		conform.setup({
 			stop_after_first = true,
 			formatters_by_ft = {
+				markdown = { "prettier" },
 				lua = { "stylua", stop_after_first = true },
 				css = { "prettierd", "prettier", stop_after_first = true },
 				typescript = { "prettierd", "prettier", stop_after_first = true },
@@ -130,6 +131,14 @@ return {
 				blade = { "blade-formatter" },
 			},
 			formatters = {
+				prettier = {
+					prepend_args = function(_, ctx)
+						if vim.bo[ctx.buf].filetype == "markdown" then
+							return { "--prose-wrap", "always", "--print-width", "80", "--config-precedence", "file-override" }
+						end
+						return {}
+					end,
+				},
 				["php-cs-fixer"] = {
 					command = "php-cs-fixer",
 					args = {
