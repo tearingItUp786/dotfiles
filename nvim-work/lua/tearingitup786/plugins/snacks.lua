@@ -40,7 +40,10 @@ return {
 				explorer = { -- HERE!
 					enabled = true,
 					hidden = true,
-					ignored = true,
+					ignored = false,
+					exclude = { ".git", "target", "build", "out", ".gradle", ".idea", "node_modules", "bin" },
+					watch = false,
+					diagnostics = false,
 					auto_close = false,
 					win = {
 						list = {
@@ -55,7 +58,7 @@ return {
 		notifier = { enabled = true },
 		quickfile = { enabled = true },
 		scope = { enabled = true },
-		scroll = { enabled = true },
+		scroll = { enabled = false },
 		statuscolumn = {
 			enabled = true,
 			left = { "mark", "sign" },

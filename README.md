@@ -62,6 +62,14 @@ Docker Desktop isn't used. Colima + the Docker CLI are installed via the `Brewfi
 3. `lzd` opens lazydocker.
 4. `brew services start colima` to autostart at login.
 
+### Local LanguageTool (work)
+
+- Run `languagetool-up` to start Colima and LanguageTool, including after a reboot or manually stopping the container.
+- The API is available at `http://localhost:13089/v2`, bound to localhost only. There is no web UI.
+- Manage the container and inspect logs with `lzd`.
+- Configuration lives in `docker/languagetool/compose.yaml`. Optional n-gram downloads and fastText are disabled.
+- `restart: unless-stopped` brings LanguageTool back when Colima starts, unless the container was explicitly stopped.
+
 ## tmux
 
 1. `brew install tmux`

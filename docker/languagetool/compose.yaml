@@ -1,0 +1,17 @@
+services:
+  languagetool:
+    image: meyay/languagetool:6.8-13
+    container_name: languagetool
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:13089:8081"
+    environment:
+      DISABLE_FASTTEXT: "true"
+    user: "783:783"
+    read_only: true
+    tmpfs:
+      - /tmp:exec
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

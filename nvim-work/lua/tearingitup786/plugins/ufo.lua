@@ -37,7 +37,6 @@ return {
 					"lua",
 					"python",
 					"rust",
-					"java",
 					"c",
 					"cpp",
 					"json",

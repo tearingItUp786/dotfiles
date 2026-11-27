@@ -23,6 +23,11 @@ colima-up() {
 
 alias lzd='lazydocker'
 
+languagetool-up() {
+  colima-up &&
+    docker compose -f "$HOME/.dotfiles/docker/languagetool/compose.yaml" up -d
+}
+
 resetjdtls() {
   rm -rf ~/.cache/work/jdtls/workspace/proj_*
   echo "jdtls workspaces cleared; restart nvim"
