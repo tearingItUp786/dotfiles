@@ -1,0 +1,6 @@
+<keymap version="1" name="nvim-work" parent="Mac OS X 10.5+">
+  <action id="ActivateTerminalToolWindow">
+    <keyboard-shortcut first-keystroke="alt f12" />
+    <keyboard-shortcut first-keystroke="ctrl back_slash" />
+  </action>
+</keymap>

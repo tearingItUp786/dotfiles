@@ -1,0 +1,107 @@
+" nvim-work muscle memory for IntelliJ / IdeaVim.
+" Linked to ~/.ideavimrc by install.conf.yaml. See docs/ideavim.md.
+" Reload in IntelliJ with :source ~/.ideavimrc
+
+let mapleader = " "
+let maplocalleader = " "
+nnoremap <Space> <Nop>
+xnoremap <Space> <Nop>
+
+set number
+set relativenumber
+set cursorline
+set nohlsearch
+set incsearch
+set nowrap
+set clipboard=unnamedplus,ideaput
+set timeout
+" Leave time to read Which-Key hints before a partial mapping expires.
+set timeoutlen=5000
+set idearefactormode=keep
+
+" Built-in emulation; no separate Vim plugin installation needed.
+set surround
+set commentary
+let g:NERDTreeMapActivateNode = 'l'
+let g:NERDTreeMapJumpParent = 'h'
+set NERDTree
+
+" Requires the separately installed IntelliJ Which-Key plugin.
+set which-key
+
+" <Action> mappings must use recursive nmap/xmap/imap, not noremap.
+" Files: IntelliJ dialogs replace Snacks pickers.
+nmap <leader><Space> <Action>(GotoFile)
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>, <Action>(RecentFiles)
+nmap <leader>fb <Action>(RecentFiles)
+nmap <leader>fr <Action>(RecentFiles)
+nnoremap <leader>fc :edit ~/.ideavimrc<CR>
+nnoremap <leader>e :NERDTreeToggle<CR>
+
+" Search: select the word first so Find in Files is seeded with it.
+nmap <leader>/ <Action>(FindInPath)
+nmap <leader>sg <Action>(FindInPath)
+nmap <leader>sw viw<Action>(FindInPath)
+xmap <leader>sw <Action>(FindInPath)
+nnoremap <leader>sb /
+nnoremap <leader>: :history cmd<CR>
+nnoremap <leader>sc :history cmd<CR>
+nnoremap <leader>s/ :history search<CR>
+nmap <leader>sC <Action>(GotoAction)
+nnoremap <leader>sk :map<CR>
+nnoremap <leader>s" :registers<CR>
+nnoremap <leader>sj :jumps<CR>
+nnoremap <leader>sm :marks<CR>
+
+" Language navigation and refactoring use IntelliJ's code intelligence.
+nmap gd <Action>(GotoDeclaration)
+nmap gD <Action>(GotoDeclaration)
+nmap gr <Action>(FindUsages)
+nmap gT <Action>(GotoTypeDeclaration)
+nmap K <Action>(QuickJavaDoc)
+nmap <leader>cr <Action>(RenameElement)
+nmap <leader>ca <Action>(ShowIntentionActions)
+nmap <leader>cs <Action>(FileStructurePopup)
+nmap <leader>sd <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>xx <Action>(ActivateProblemsViewToolWindow)
+
+" commentary supplies gcc, gc{motion}, and Visual gc.
+" Preserve Comment.nvim's block toggle for the caret / Visual selection.
+nmap gbc <Action>(CommentByBlockComment)
+xmap gb <Action>(CommentByBlockComment)
+
+" Duplicate the current file into a split, like Neovim.
+" <leader>sh is a split here, not the conflicting Snacks help picker.
+nnoremap <leader>sh :split<CR>
+nnoremap <leader>sv :vsplit<CR>
+
+" Move the divider: left grows the right pane; right grows the left pane.
+nmap <leader>s< <Action>(StretchSplitToLeft)
+nmap <leader>s> <Action>(StretchSplitToRight)
+
+" Focus: Zen mode and zooming the active editor split, like nvim-work.
+nmap <leader>z <Action>(ToggleZenMode)
+nmap <leader>Z <Action>(MaximizeEditorInSplit)
+
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+sethandler <C-h> a:ide n:vim
+sethandler <C-j> a:ide n:vim
+sethandler <C-k> a:ide n:vim
+sethandler <C-l> a:ide n:vim
+
+" Editor tabs replace Neovim buffers; :quit closes the current editor.
+nmap <leader>bd <Action>(CloseContent)
+nmap <leader>qd <Action>(CloseContent)
+nnoremap <leader>qq :quit<CR>
+nnoremap <leader>qw :write<CR>
+nnoremap <leader>qx :wq<CR>
+nmap zR <Action>(ExpandAllRegions)
+nmap zM <Action>(CollapseAllRegions)
+
+" Let the IntelliJ keymap toggle Terminal from either the editor or Terminal.
+" See intellij/keymaps/nvim-work.xml; this must not be a Vim-only mapping.
+sethandler <C-\> a:ide

@@ -14,6 +14,8 @@
     ~/.config/nvim: nvim
     ~/.config/home: nvim-home
     ~/.config/work: nvim-work
+    ~/.ideavimrc: ideavimrc
+    "~/Library/Application Support/JetBrains/IntelliJIdea2026.2/keymaps/nvim-work.xml": intellij/keymaps/nvim-work.xml
     ~/Desktop/editor-cheatsheet.md: editor-cheatsheet.md
     ~/.config/kitty/kitty.conf: kitty.conf
     ~/.config/ghostty/config: ghostty.conf
